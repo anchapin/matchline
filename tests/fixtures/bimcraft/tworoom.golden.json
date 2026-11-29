@@ -1,0 +1,57 @@
+{
+  "exterior_wall_layers": [
+    {
+      "material": "Brick",
+      "thickness_m": 0.1
+    },
+    {
+      "material": "Insulation",
+      "thickness_m": 0.05
+    },
+    {
+      "material": "Concrete block",
+      "thickness_m": 0.14
+    },
+    {
+      "material": "Plaster",
+      "thickness_m": 0.01
+    }
+  ],
+  "fixture": "tworoom.ifc",
+  "generator_script": "tworoom.bimcraft.txt",
+  "interior_wall_layers": [],
+  "known_gaps": [
+    {
+      "gap": "Openings lose their structured host-wall link on import: SpaceOpening carries facade and along-wall interval but no host wall id, and EnvelopeWall.openings is empty. The host wall GlobalId survives only as text in the provenance note.",
+      "issue": 1434
+    },
+    {
+      "gap": "The synthesized Construction carries no layer thicknesses and no U-value (layers is None); the exact layer thicknesses live only on the BimElements, which is what the tests assert.",
+      "issue": 1437
+    }
+  ],
+  "levels": 2,
+  "openings": {
+    "doors": 1,
+    "windows": 1
+  },
+  "roofs": 0,
+  "slabs": 0,
+  "spaces": [
+    {
+      "gross_area_m2": 20.0,
+      "name": "Room A",
+      "net_area_m2": 17.86
+    },
+    {
+      "gross_area_m2": 20.0,
+      "name": "Room B",
+      "net_area_m2": 17.86
+    }
+  ],
+  "walls": {
+    "exterior": 4,
+    "interior": 1,
+    "total": 5
+  }
+}
