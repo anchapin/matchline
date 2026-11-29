@@ -1,0 +1,6 @@
+wall {"points": [[0,0],[8000,0],[8000,5000],[0,5000]], "closed": true, "type": "Exterior - 300mm"}
+wall {"points": [[4000,0],[4000,5000]], "type": "Interior - 100mm"}
+room {"point": [2000,2500], "name": "Room A", "number": "1"}
+room {"point": [6000,2500], "name": "Room B", "number": "2"}
+door {"at": [2000,0]}
+window {"at": [6000,5000]}
