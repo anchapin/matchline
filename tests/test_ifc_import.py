@@ -330,6 +330,37 @@ def test_walls_roundtrip(model):
     assert seg.to_m == pytest.approx([19.9, -11.9])
 
 
+def test_type_construction_carries_the_wall_layers(model):
+    """#1437: the synthesized IFC-TYPE construction carries the layer set.
+
+    The construction a consumer reads must carry the same layer names and
+    thicknesses the wall's BimElement carries; only the U stays unset (the
+    cited construction library derives it).
+    """
+    walls = [e for e in model.bim_elements if e.ifc_class == "IfcWall"]
+    assert walls
+    cids = {w.construction_id for w in model.envelope if w.construction_id}
+    assert cids, "the fixture's envelope walls carry no construction"
+    for cid in cids:
+        c = model.constructions[cid]
+        assert c.layers, f"{cid} carries no layers"
+        assert c.u_value_w_m2k is None
+        # the same layer data the elements carry for these walls
+        for w in walls:
+            assert c.layers == w.material_layers
+        assert [lay["material"] for lay in c.layers] == ["Brick", "Insulation", "Gypsum"]
+        assert [lay["thickness_m"] for lay in c.layers] == pytest.approx([0.09, 0.08, 0.03])
+        # the note says what is carried and what is still deferred
+        assert "thickness" in c.provenance.note
+        assert "construction library" in c.provenance.note
+
+
+def test_construction_layers_survive_the_json_roundtrip(model):
+    m2 = BuildingModel.from_json(model.to_json())
+    for cid, c in m2.constructions.items():
+        assert c.layers == model.constructions[cid].layers
+
+
 def test_openings_roundtrip(model):
     openings = [o for e in model.bim_elements for o in e.openings]
     assert len(openings) == 6
