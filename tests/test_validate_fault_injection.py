@@ -77,9 +77,7 @@ HARMLESS_KIND = "whole_page_shift"
 def linked_extraction():
     """The linked multi-discipline extraction (plan/lighting/mech/elev + schedules)."""
     bldg = generate_building(101, open_office_span=False)
-    model, _report = build_model(
-        bldg, elevation_key="elev_grid", building_name=bldg["building_id"]
-    )
+    model, _report = build_model(bldg, elevation_key="elev_grid", building_name=bldg["building_id"])
     return bldg, model
 
 
@@ -320,9 +318,7 @@ def _digit_faults(model, rng):
                     "change_one_digit_in_values",
                     f"envelope {w.id}: {field} digit changed",
                     [w.id],
-                    lambda m, wid=w.id, fld=field, v=val, f=one_digit: _set_wall(
-                        m, wid, fld, f(v)
-                    ),
+                    lambda m, wid=w.id, fld=field, v=val, f=one_digit: _set_wall(m, wid, fld, f(v)),
                     family="envelope",
                 )
             )
