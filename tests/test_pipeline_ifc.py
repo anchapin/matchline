@@ -17,6 +17,8 @@ from ifc.ifc_import import _ensure_ifc
 
 _ensure_ifc()
 
+import ifcopenshell.api  # noqa: E402
+
 import run_pipeline  # noqa: E402
 from tests.ifc_builder import IfcBuilder, box_plan  # noqa: E402
 
@@ -45,6 +47,16 @@ def _args(ifc_path, out_dir):
 def _box_ifc(tmp_path):
     b = IfcBuilder()
     box_plan(b)
+    # A lighting pset whose LightingPower cannot be read is a real parse
+    # failure and puts one item in the review queue, which is what stops the
+    # first pass at the gate (#1435: a space with no lighting pset at all is
+    # no longer a parse failure, so the pset here is what makes the queue
+    # non-empty).
+    space = b.f.by_type("IfcSpace")[0]
+    pset = ifcopenshell.api.run("pset.add_pset", b.f, product=space, name="Pset_SpaceLighting")
+    ifcopenshell.api.run(
+        "pset.edit_pset", b.f, pset=pset, properties={"LightingPower": "not-a-number"}
+    )
     path = tmp_path / "box.ifc"
     b.write(path)
     return path
