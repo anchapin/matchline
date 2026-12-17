@@ -1,0 +1,168 @@
+{
+  "expected": {
+    "floor_area_m2": 40.0,
+    "n_doors": 1,
+    "n_openings": 2,
+    "n_rooms": 2,
+    "n_walls": 5,
+    "n_windows": 1
+  },
+  "openings": [
+    {
+      "center_m": [
+        2.0,
+        0.0
+      ],
+      "host_wall_id": "IFC2",
+      "id": "O1",
+      "kind": "door",
+      "s_m": 6.15,
+      "width_m": 0.9
+    },
+    {
+      "center_m": [
+        6.0,
+        5.0
+      ],
+      "host_wall_id": "IFC1",
+      "id": "O2",
+      "kind": "window",
+      "s_m": 2.15,
+      "width_m": 1.2
+    }
+  ],
+  "plan_to_sheet_m": [
+    4.325,
+    4.325
+  ],
+  "rooms": [
+    {
+      "area_m2": 20.0,
+      "id": "S1",
+      "name": "Room B",
+      "number": "2",
+      "polygon_m": [
+        [
+          4.0,
+          0.0
+        ],
+        [
+          4.0,
+          5.0
+        ],
+        [
+          8.0,
+          5.0
+        ],
+        [
+          8.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "area_m2": 20.0,
+      "id": "S2",
+      "name": "Room A",
+      "number": "1",
+      "polygon_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5.0
+        ],
+        [
+          4.0,
+          5.0
+        ],
+        [
+          4.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "scale_m_per_pt": 0.035277777777777776,
+  "schema": "matchline.synth_bimcraft_plan/1",
+  "sheet_size_pt": [
+    1190.0,
+    842.0
+  ],
+  "source_ifc": "tworoom.ifc",
+  "storey": "Level 1",
+  "walls": [
+    {
+      "a_m": [
+        8.15,
+        5.0
+      ],
+      "b_m": [
+        -0.15,
+        5.0
+      ],
+      "id": "IFC1",
+      "kind": "exterior",
+      "length_m": 8.3,
+      "thickness_m": 0.3
+    },
+    {
+      "a_m": [
+        8.15,
+        0.0
+      ],
+      "b_m": [
+        -0.15,
+        0.0
+      ],
+      "id": "IFC2",
+      "kind": "exterior",
+      "length_m": 8.3,
+      "thickness_m": 0.3
+    },
+    {
+      "a_m": [
+        8.0,
+        5.15
+      ],
+      "b_m": [
+        8.0,
+        -0.15
+      ],
+      "id": "IFC3",
+      "kind": "exterior",
+      "length_m": 5.3,
+      "thickness_m": 0.3
+    },
+    {
+      "a_m": [
+        4.0,
+        0.15
+      ],
+      "b_m": [
+        4.0,
+        4.85
+      ],
+      "id": "IFC4",
+      "kind": "interior",
+      "length_m": 4.7,
+      "thickness_m": 0.1
+    },
+    {
+      "a_m": [
+        0.0,
+        5.15
+      ],
+      "b_m": [
+        0.0,
+        -0.15
+      ],
+      "id": "IFC5",
+      "kind": "exterior",
+      "length_m": 5.3,
+      "thickness_m": 0.3
+    }
+  ]
+}
