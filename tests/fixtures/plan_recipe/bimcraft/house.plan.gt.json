@@ -1,0 +1,321 @@
+{
+  "expected": {
+    "floor_area_m2": 70.0,
+    "n_doors": 4,
+    "n_openings": 9,
+    "n_rooms": 4,
+    "n_walls": 7,
+    "n_windows": 5
+  },
+  "openings": [
+    {
+      "center_m": [
+        2.0,
+        0.0
+      ],
+      "host_wall_id": "IFC6",
+      "id": "O1",
+      "kind": "door",
+      "s_m": 2.15,
+      "width_m": 0.9
+    },
+    {
+      "center_m": [
+        4.5,
+        4.0
+      ],
+      "host_wall_id": "IFC3",
+      "id": "O2",
+      "kind": "door",
+      "s_m": 4.35,
+      "width_m": 0.8
+    },
+    {
+      "center_m": [
+        6.0,
+        1.75
+      ],
+      "host_wall_id": "IFC1",
+      "id": "O3",
+      "kind": "door",
+      "s_m": 1.6,
+      "width_m": 0.8
+    },
+    {
+      "center_m": [
+        6.0,
+        5.25
+      ],
+      "host_wall_id": "IFC1",
+      "id": "O4",
+      "kind": "door",
+      "s_m": 5.1,
+      "width_m": 0.8
+    },
+    {
+      "center_m": [
+        4.3,
+        0.0
+      ],
+      "host_wall_id": "IFC6",
+      "id": "O5",
+      "kind": "window",
+      "s_m": 4.45,
+      "width_m": 1.2
+    },
+    {
+      "center_m": [
+        3.0,
+        7.0
+      ],
+      "host_wall_id": "IFC7",
+      "id": "O6",
+      "kind": "window",
+      "s_m": 7.15,
+      "width_m": 1.2
+    },
+    {
+      "center_m": [
+        8.0,
+        7.0
+      ],
+      "host_wall_id": "IFC7",
+      "id": "O7",
+      "kind": "window",
+      "s_m": 2.15,
+      "width_m": 1.2
+    },
+    {
+      "center_m": [
+        10.0,
+        5.25
+      ],
+      "host_wall_id": "IFC4",
+      "id": "O8",
+      "kind": "window",
+      "s_m": 5.4,
+      "width_m": 0.6
+    },
+    {
+      "center_m": [
+        8.0,
+        0.0
+      ],
+      "host_wall_id": "IFC6",
+      "id": "O9",
+      "kind": "window",
+      "s_m": 8.15,
+      "width_m": 1.2
+    }
+  ],
+  "plan_to_sheet_m": [
+    4.325,
+    4.325
+  ],
+  "rooms": [
+    {
+      "area_m2": 18.0,
+      "id": "S1",
+      "name": "Kitchen",
+      "number": "2",
+      "polygon_m": [
+        [
+          0.0,
+          4.0
+        ],
+        [
+          0.0,
+          7.0
+        ],
+        [
+          6.0,
+          7.0
+        ],
+        [
+          6.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "area_m2": 14.0,
+      "id": "S2",
+      "name": "Bedroom",
+      "number": "3",
+      "polygon_m": [
+        [
+          6.0,
+          3.5
+        ],
+        [
+          6.0,
+          7.0
+        ],
+        [
+          10.0,
+          7.0
+        ],
+        [
+          10.0,
+          3.5
+        ]
+      ]
+    },
+    {
+      "area_m2": 14.0,
+      "id": "S3",
+      "name": "Study",
+      "number": "4",
+      "polygon_m": [
+        [
+          6.0,
+          0.0
+        ],
+        [
+          6.0,
+          3.5
+        ],
+        [
+          10.0,
+          3.5
+        ],
+        [
+          10.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "area_m2": 24.0,
+      "id": "S4",
+      "name": "Living",
+      "number": "1",
+      "polygon_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.0
+        ],
+        [
+          6.0,
+          4.0
+        ],
+        [
+          6.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "scale_m_per_pt": 0.035277777777777776,
+  "schema": "matchline.synth_bimcraft_plan/1",
+  "sheet_size_pt": [
+    1190.0,
+    842.0
+  ],
+  "source_ifc": "house.ifc",
+  "storey": "Level 1",
+  "walls": [
+    {
+      "a_m": [
+        6.0,
+        0.15
+      ],
+      "b_m": [
+        6.0,
+        6.85
+      ],
+      "id": "IFC1",
+      "kind": "interior",
+      "length_m": 6.7,
+      "thickness_m": 0.1
+    },
+    {
+      "a_m": [
+        -0.0,
+        7.15
+      ],
+      "b_m": [
+        -0.0,
+        -0.15
+      ],
+      "id": "IFC2",
+      "kind": "exterior",
+      "length_m": 7.3,
+      "thickness_m": 0.3
+    },
+    {
+      "a_m": [
+        0.15,
+        4.0
+      ],
+      "b_m": [
+        5.95,
+        4.0
+      ],
+      "id": "IFC3",
+      "kind": "interior",
+      "length_m": 5.8,
+      "thickness_m": 0.1
+    },
+    {
+      "a_m": [
+        10.0,
+        -0.15
+      ],
+      "b_m": [
+        10.0,
+        7.15
+      ],
+      "id": "IFC4",
+      "kind": "exterior",
+      "length_m": 7.3,
+      "thickness_m": 0.3
+    },
+    {
+      "a_m": [
+        6.05,
+        3.5
+      ],
+      "b_m": [
+        9.85,
+        3.5
+      ],
+      "id": "IFC5",
+      "kind": "interior",
+      "length_m": 3.8,
+      "thickness_m": 0.1
+    },
+    {
+      "a_m": [
+        -0.15,
+        0.0
+      ],
+      "b_m": [
+        10.15,
+        0.0
+      ],
+      "id": "IFC6",
+      "kind": "exterior",
+      "length_m": 10.3,
+      "thickness_m": 0.3
+    },
+    {
+      "a_m": [
+        10.15,
+        7.0
+      ],
+      "b_m": [
+        -0.15,
+        7.0
+      ],
+      "id": "IFC7",
+      "kind": "exterior",
+      "length_m": 10.3,
+      "thickness_m": 0.3
+    }
+  ]
+}
