@@ -3371,20 +3371,25 @@ def _layer_class(names):
 def _wall_type_construction(model, wall, scale, prov, gid):
     """An unset-U construction named for the wall's type or layers (#747).
 
-    Used only when no U is stated or derivable. It carries no value: the
+    Used only when no U is stated or derivable. It carries no U-value: the
     cited construction library resolves its U from Table 5.5 once a climate
-    zone is known, and reports it otherwise. Returns "" when neither the type
-    name nor the layers name exactly one construction class, so the wall stays
-    unassigned and the Appendix G baseline default can still reach it.
+    zone is known, and reports it otherwise. What it does carry is the
+    wall's layer set with its thicknesses (#1437) -- the same
+    ``{"material", "thickness_m"}`` records the BimElement carries -- so a
+    consumer reading constructions rather than elements sees the thicknesses
+    too. No U is derived from these layers here. Returns "" when neither the
+    type name nor the layers name exactly one construction class, so the wall
+    stays unassigned and the Appendix G baseline default can still reach it.
     """
     from construction_library import classify
 
+    layer_set = _material_layers(wall, scale)[0]
     tname = _wall_type_name(wall)
     ctype, why = classify(tname, "ExteriorWall") if tname else (None, "")
     if ctype is not None:
         text, how = tname, f"IFC wall type name {tname!r}"
     else:
-        layers = [lay["material"] for lay in _material_layers(wall, scale)[0]]
+        layers = [lay["material"] for lay in layer_set]
         ctype, why = _layer_class(layers)
         if ctype is None:
             return ""
@@ -3393,15 +3398,24 @@ def _wall_type_construction(model, wall, scale, prov, gid):
     slug = re.sub(r"[^a-z0-9]+", "-", (tname or text).lower()).strip("-")[:48] or "wall"
     cid = f"IFC-TYPE-{slug}"
     if cid not in model.constructions:
+        if layer_set:
+            carried = (
+                f"carries the wall's {len(layer_set)} material layer(s) with their "
+                f"thicknesses (material + thickness_m per layer)"
+            )
+        else:
+            carried = "the wall states no material layer set, so no layers are carried"
         model.constructions[cid] = Construction(
             id=cid,
             name=f"IFC wall, {text}",
             u_value_w_m2k=None,
+            layers=list(layer_set),
             provenance=prov(
                 "ifc_import:tier0:wall_type",
                 0.5,
                 f"no U stated or derivable; construction class {ctype} from {how} "
-                f"({why}); U left for the cited construction library; first wall carrying it",
+                f"({why}); {carried}; U-value derivation left for the cited "
+                f"construction library; first wall carrying it",
                 gid,
             ),
         )
