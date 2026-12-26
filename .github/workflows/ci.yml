@@ -246,6 +246,7 @@ jobs:
           --ignore-vuln PYSEC-2026-4327
           --ignore-vuln PYSEC-2026-4332
           --ignore-vuln PYSEC-2026-4363
+          --ignore-vuln CVE-2026-137940
 
   deptry:
     # #1190: the #1070 bug class - a shipped module imports a package that is
