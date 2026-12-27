@@ -1720,7 +1720,14 @@ def _try_curve_set_footprint(sp, scale):
 
 
 def _read_lighting(sp, model, provenance):
-    """Read Pset_SpaceLighting.LightingPower from sp. Adds ReviewItem on failure."""
+    """Read Pset_SpaceLighting.LightingPower from sp. Adds ReviewItem on failure.
+
+    A space with no Pset_SpaceLighting property set at all carries no lighting
+    data — normal for architectural IFC exports — so it returns None silently.
+    Only a space that *has* the pset but whose LightingPower is missing or
+    unparseable is a parse failure and gets a review item (#1435).
+    """
+    has_pset = False
     for rel in getattr(sp, "IsDefinedBy", None) or []:
         if not rel.is_a("IfcRelDefinesByProperties"):
             continue
@@ -1729,12 +1736,20 @@ def _read_lighting(sp, model, provenance):
             continue
         if psd.Name != "Pset_SpaceLighting":
             continue
+        has_pset = True
         for prop in psd.HasProperties or []:
             if not prop.is_a("IfcPropertySingleValue"):
                 continue
             if prop.Name != "LightingPower":
                 continue
-            return SpaceLighting(fixtures=[], total_w=float(prop.NominalValue.wrappedValue))
+            try:
+                total_w = float(prop.NominalValue.wrappedValue)
+            except (AttributeError, TypeError, ValueError):
+                break
+            return SpaceLighting(fixtures=[], total_w=total_w)
+    if not has_pset:
+        # no lighting data for this space: nothing to parse, nothing to flag
+        return None
     model.flag_for_review(
         kind="fixture_schedule",
         description=f"Could not parse lighting power for space {getattr(sp, 'Name', sp.id)}",
