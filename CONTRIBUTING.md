@@ -62,13 +62,9 @@ python -m pytest tests/ --collect-only -q
 
 ### Expected Test Count
 
-CI enforces a **test count regression gate** — the count must not drift without investigation.
+CI enforces a **base-relative test count gate**: the collected count on your PR must not drop below the count at the PR's merge-base. Adding tests is always fine and needs no bookkeeping; there is no pinned number to update.
 
-| Branch | Expected Count |
-|--------|----------------|
-| `develop` | see `EXPECTED_TEST_COUNT` in `.github/workflows/ci.yml` (source of truth, changes only with a stated reason) |
-
-If you legitimately change the test count, update `EXPECTED_TEST_COUNT` in `.github/workflows/ci.yml` and include a comment explaining why.
+If you legitimately remove tests, add a line starting with `Test-count override:` to the PR body explaining why the count dropped.
 
 ## Code Style
 
@@ -147,7 +143,7 @@ Matchline follows **Conventional Commits**:
 ```
 fix(issue-342): add integration test for run_pipeline with review-blocking export
 docs(issue-322): explain jesse.py purpose and scope
-chore: update EXPECTED_TEST_COUNT in ci.yml
+chore: bump ruff pin in pyproject.toml
 fix(issue-230): enforce conservation law in bem_export
 ```
 
@@ -159,7 +155,7 @@ fix(issue-230): enforce conservation law in bem_export
 2. **Tests:** All tests pass (`python -m pytest tests/ -q`)
 3. **Lint:** `ruff check .` passes with no errors
 4. **Format:** `ruff format .` has been applied
-5. **Test count:** If you added/removed tests, update `EXPECTED_TEST_COUNT` in `.github/workflows/ci.yml`
+5. **Test count:** If you removed tests, add a `Test-count override:` line with a reason to the PR body; adding tests needs no bookkeeping
 6. **Description:** Include issue number in the title, e.g., `fix(#315): add CONTRIBUTING.md`
 
 ### Creating a PR
