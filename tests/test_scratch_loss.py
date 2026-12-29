@@ -28,8 +28,8 @@ try:
     HAS_TORCH = True
 except ImportError:
     # the CI pytest env does not install torch (see requirements-detector.txt);
-    # the tests below must still COLLECT there so EXPECTED_TEST_COUNT stays
-    # honest, then skip at runtime
+    # the tests below must still COLLECT there so the base-relative count
+    # gate in CI sees them, then skip at runtime
     HAS_TORCH = False
 
 pytestmark = pytest.mark.skipif(not HAS_TORCH, reason="torch not installed")
