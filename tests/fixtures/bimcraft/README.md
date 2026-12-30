@@ -60,18 +60,30 @@ the files, and the golden records say so (`interior_wall_layers: []`).
 All openings are hosted: every door and window fills a void in a wall
 (9 IfcRelFillsElement and 9 IfcRelVoidsElement in the house fixtures).
 
+Of the 9 hosted openings in the house fixtures, 6 sit in the four
+exterior walls (the importer keeps those walls in the envelope, so those
+6 openings are reported on an envelope wall) and 3 are interior doors
+(their walls leave the envelope, so those 3 attach to no envelope wall).
+In `tworoom.ifc` both openings (1 door, 1 window) sit in exterior
+walls. A wall split into several envelope segments shares one host
+GlobalId, so every segment of that wall reports the wall's openings.
+
 ## Known gaps (not asserted by the tests)
 
 Each golden record carries a `known_gaps` section. A fix to either gap
 should show up as a deliberate golden-record diff:
 
-- #1434: openings lose their structured host-wall link on import
-  (SpaceOpening has facade and along-wall interval but no host wall
-  id; EnvelopeWall.openings is empty; the host GlobalId survives only
-  as provenance text).
 - #1437: the synthesized Construction carries no layer thicknesses
   and no U-value (layers is None); thicknesses live only on the
   BimElements, which is what the tests assert.
+
+#1434 is closed and no longer listed: #1442 carries the host wall's
+GlobalId on the opening (`SpaceOpening.host_global_id`) and #1443 hangs
+the openings hosted in a wall on the envelope wall that wall built
+(`EnvelopeWall.host_global_id` / `EnvelopeWall.openings`), so the
+structured host-wall link the gap recorded is there now. The host wall
+GlobalId still also survives as provenance text; the structured fields
+are what the link is built on.
 
 Related findings with their own issues, not golden gaps: #1435
 (spurious lighting review items), #1436 (triage fallback crash when

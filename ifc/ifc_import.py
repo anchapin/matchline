@@ -3990,6 +3990,38 @@ def _facades_onto_openings(model):
                 op.host_facade = f
 
 
+def _attach_openings_to_envelope_walls(model):
+    """Give every envelope wall the openings hosted in its host element (#1443).
+
+    The link is structural, not parsed from text: an opening names the
+    GlobalId of the element that hosts it (``SpaceOpening.host_global_id``,
+    #1442) and an envelope segment knows the element it was built from
+    (``EnvelopeWall.host_global_id``), so the two meet on one key.
+
+    Two rules follow from that, and both are deliberate:
+
+    * A wall split into several segments (one IFC wall, several facade
+      pieces) shares one host GlobalId, so every segment of that wall
+      reports the wall's openings. The segments are the wall's pieces, not
+      separate hosts.
+    * An opening whose host wall is not in the envelope (an interior
+      partition, which Tier 1 drops) attaches to no envelope wall.
+
+    Returns the number of openings attached.
+    """
+    by_host: dict[str, list] = {}
+    for sp in model.spaces.values():
+        for op in sp.openings:
+            if op.host_global_id:
+                by_host.setdefault(op.host_global_id, []).append(op)
+    attached = 0
+    for w in model.envelope:
+        hosted = by_host.get(w.host_global_id or "", [])
+        w.openings = list(hosted)
+        attached += len(hosted)
+    return attached
+
+
 def _upgrade_ifc2x3_to_ifc4(f):
     """In-memory IFC2X3 -> IFC4 upgrade via the ifcopenshell schema Migrator (#929).
 
@@ -4630,6 +4662,11 @@ def import_ifc(path, sheet_id=None, revision=1) -> BuildingModel:
                         height_m=round(height_m, 4) if height_m else None,
                         area_m2=round(length_m * height_m, 4) if height_m else None,
                         construction_id=_wall_construction_id(model, el, scale, prov, gid),
+                        # the wall this segment came from (#1443): the
+                        # structured host link an opening's
+                        # SpaceOpening.host_global_id names, so the openings
+                        # hosted on this wall can be found on it.
+                        host_global_id=gid,
                         provenance=prov(
                             "ifc_import:tier0:envelope",
                             0.95,
@@ -4866,6 +4903,10 @@ def import_ifc(path, sheet_id=None, revision=1) -> BuildingModel:
     )
     borders = _find_virtual_borders(model, f, scale, level_by_storey, sheet, revision)
     _facades_onto_openings(model)
+    # after classification (interior partitions have left the envelope) and
+    # after the junction splits (each piece gets its own opening list), so
+    # every envelope wall reports the openings hosted in its host wall
+    n_envelope_openings = _attach_openings_to_envelope_walls(model)
 
     total_openings = sum(len(e.openings) for e in model.bim_elements)
     unattached = model.opening_attachment_summary
@@ -4883,6 +4924,8 @@ def import_ifc(path, sheet_id=None, revision=1) -> BuildingModel:
         ),
         f"scale={scale}",
     ]
+    if n_envelope_openings:
+        summary_parts.append(f"envelope openings: {n_envelope_openings} hosted on envelope walls")
     if centreline_moved:
         summary_parts.append(
             f"wall centrelines: {centreline_moved} segments moved off the reference line"

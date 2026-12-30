@@ -469,7 +469,9 @@
      "note": ""
     },
     "construction_id": "",
-    "space_id": ""
+    "space_id": "",
+    "host_global_id": "",
+    "openings": []
    },
    {
     "id": "L1-EW2",
@@ -494,7 +496,9 @@
      "note": ""
     },
     "construction_id": "",
-    "space_id": ""
+    "space_id": "",
+    "host_global_id": "",
+    "openings": []
    },
    {
     "id": "L1-EW3",
@@ -519,7 +523,9 @@
      "note": ""
     },
     "construction_id": "",
-    "space_id": ""
+    "space_id": "",
+    "host_global_id": "",
+    "openings": []
    },
    {
     "id": "L1-EW4",
@@ -544,7 +550,9 @@
      "note": ""
     },
     "construction_id": "",
-    "space_id": ""
+    "space_id": "",
+    "host_global_id": "",
+    "openings": []
    }
   ],
   "constructions": {},

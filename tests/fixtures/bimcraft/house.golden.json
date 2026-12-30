@@ -22,10 +22,6 @@
   "interior_wall_layers": [],
   "known_gaps": [
     {
-      "gap": "Openings lose their structured host-wall link on import: SpaceOpening carries facade and along-wall interval but no host wall id, and EnvelopeWall.openings is empty. The host wall GlobalId survives only as text in the provenance note.",
-      "issue": 1434
-    },
-    {
       "gap": "The synthesized Construction carries no layer thicknesses and no U-value (layers is None); the exact layer thicknesses live only on the BimElements, which is what the tests assert.",
       "issue": 1437
     }

@@ -8,11 +8,12 @@ against the BIMCraft model itself, not against importer output); these
 tests pin ``import_ifc`` against it.
 
 Asserted: space count and per-space gross areas (the importer is a
-gross-area reporter), wall count, opening counts and categories, and
-the exterior material layers on the wall elements. Not asserted, by
-design: the known gaps recorded in each golden record (structured
-host-wall link, #1434; construction layer thicknesses, #1437). A fix
-to either should land as a deliberate golden-record diff.
+gross-area reporter), wall count, opening counts and categories, the
+exterior material layers on the wall elements, and the openings each
+envelope wall reports as hosted in its host wall (#1443). Not asserted,
+by design: the known gaps recorded in each golden record (construction
+layer thicknesses, #1437). A fix to either should land as a deliberate
+golden-record diff.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ import pytest
 from ifc.ifc_import import _ensure_ifc, import_ifc
 
 _ensure_ifc()
+import ifcopenshell  # noqa: E402
 
 _CORPUS = Path(__file__).parent / "fixtures" / "bimcraft"
 _FIXTURES = ("tworoom", "house", "house-variant-a")
@@ -88,8 +90,39 @@ def test_bimcraft_levels_slabs_roofs(imported):
 
 
 def test_bimcraft_golden_records_carry_known_gaps():
-    """The known gaps stay documented in every golden record (#1434, #1437)."""
+    """The known gaps stay documented in every golden record (#1437).
+
+    #1434 is closed: #1442 carries the host wall's GlobalId on the
+    opening and #1443 hangs the hosted openings on the envelope wall, so
+    the golden records no longer list it.
+    """
     for name in _FIXTURES:
         golden = _golden(name)
         issues = {gap["issue"] for gap in golden["known_gaps"]}
-        assert issues == {1434, 1437}
+        assert issues == {1437}
+
+
+def _fixture_voids(name: str) -> dict:
+    """The fixture's own void -> host wall map, read from the file."""
+    f = ifcopenshell.open(str(_CORPUS / f"{name}.ifc"))
+    return {
+        rel.RelatedOpeningElement.GlobalId: rel.RelatingBuildingElement.GlobalId
+        for rel in f.by_type("IfcRelVoidsElement")
+    }
+
+
+def test_bimcraft_envelope_walls_report_their_hosted_openings(imported):
+    """Each envelope wall reports the openings hosted in its host wall (#1443).
+
+    The map is the file's own void -> wall relationships, so the importer
+    is pinned against the fixture and not against its own output.
+    """
+    name, _golden, model = imported
+    voids = _fixture_voids(name)
+    hosts = {w.host_global_id for w in model.envelope}
+    for w in model.envelope:
+        expected = {oid for oid, host in voids.items() if host == w.host_global_id}
+        assert {op.id for op in w.openings} == expected, w.id
+    reported = {op.id for w in model.envelope for op in w.openings}
+    # every opening hosted in a wall that is in the envelope, and no other
+    assert reported == {oid for oid, host in voids.items() if host in hosts}
