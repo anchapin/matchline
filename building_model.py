@@ -147,6 +147,12 @@ class SpaceOpening:
     head_m: Optional[float] = None  # sill + height; drives daylighting
     host_facade: str = ""  # e.g. "south"
     host_interval_m: Optional[list] = None  # [s0, s1] along facade (IFC: along host wall), m
+    # GlobalId of the host wall element (IFC: the IfcWall / IfcSlab that hosts
+    # the opening), carried from ``BimOpening.host_global_id`` on import
+    # (#1442). None when the opening has no host (drawing takeoff, or an IFC
+    # opening whose host is unknown) -- the structured counterpart of the
+    # host GlobalId that used to survive only as provenance text.
+    host_global_id: Optional[str] = None
     s_center_m: Optional[float] = None  # exact along-wall position
     area_m2: Optional[float] = None
     provenance: Provenance | None = None

@@ -1964,6 +1964,8 @@ def _attach_skylights_to_spaces(model):
                     area_m2=round(w * h, 4) if w and h else None,
                     provenance=bo.provenance,
                     plan_center_m=list(bo.plan_center_m),
+                    # the hosting slab/roof, carried structurally (#1442)
+                    host_global_id=bo.host_global_id or None,
                     construction_id=_opening_construction_id(model, bo),
                 )
             )
@@ -2218,6 +2220,9 @@ def _attach_openings_to_spaces(model):
                     provenance=prov,
                     needs_review=ambiguous or prov is None or prov.confidence < REVIEW_CONFIDENCE,
                     adjacent_space_id=sides[1].id if len(sides) > 1 else None,
+                    # the host wall's GlobalId, carried structurally (#1442);
+                    # None when the opening has no known host.
+                    host_global_id=bo.host_global_id or None,
                     construction_id=_opening_construction_id(model, bo),
                 )
             )
