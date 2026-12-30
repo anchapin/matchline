@@ -54,6 +54,7 @@
        1.0,
        2.5
       ],
+      "host_global_id": null,
       "s_center_m": 1.75,
       "area_m2": 1.8,
       "provenance": {
@@ -86,6 +87,7 @@
        3.0,
        4.5
       ],
+      "host_global_id": null,
       "s_center_m": 3.75,
       "area_m2": 1.8,
       "provenance": {
