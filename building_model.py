@@ -621,6 +621,19 @@ class EnvelopeWall:
     # not yet known; validation names such segments rather than guessing.
     construction_id: str = ""
     space_id: str = ""
+    # GlobalId of the element this segment was built from (IFC: the IfcWall
+    # or IfcSlab), #1443. It is the structured counterpart of the GlobalId
+    # that used to survive only inside the provenance note, and the key an
+    # opening's ``SpaceOpening.host_global_id`` (#1442) names -- so the
+    # openings hosted on this wall can be found. Empty when the segment
+    # did not come from an IFC element (drawing takeoff).
+    host_global_id: str = ""
+    # The openings hosted in this wall (#1443): the SpaceOpenings whose
+    # ``host_global_id`` is this wall's ``host_global_id``. Empty for a wall
+    # that hosts no opening, and for a model that states no host link.
+    # A wall split into several segments shares one host GlobalId, so every
+    # segment of that wall carries the wall's openings.
+    openings: List[SpaceOpening] = field(default_factory=list)
 
 
 @dataclass
