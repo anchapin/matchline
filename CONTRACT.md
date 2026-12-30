@@ -18,10 +18,11 @@ a line whose source disappears is stale and must be repaired.
   configurable 1–5%, of the original area; an op that would break
   the budget does not apply. (geometry/geometry_simplify.py;
   docs/geometry_simplify.md)
-- `EXPECTED_TEST_COUNT` in `.github/workflows/ci.yml` must equal
-  the suite you leave behind (4114 on develop at this draft;
-  ci.yml is the canonical figure — AGENTS.md's "3752 collected"
-  is stale). (.github/workflows/ci.yml)
+- The collected test count must not drop below the count at the
+  PR's merge-base unless the PR body carries a
+  `Test-count override:` line with a reason; the base-relative
+  check lives in the `Check test count` step.
+  (.github/workflows/ci.yml)
 - Every extracted fact carries sheet, revision, method,
   confidence; low-confidence results go to the review queue —
   nothing is silently accepted. (AGENTS.md, Quick Rules)

@@ -587,6 +587,13 @@ class Construction:
     # transmittance, fractions
     shgc: Optional[float] = None
     vt: Optional[float] = None
+    # the assembly's layer set, when the source states one (#1437):
+    # [{"material": str, "thickness_m": float}] -- the same shape as
+    # ``BimElement.material_layers``, so a consumer reading constructions
+    # (rather than elements) sees the layer names AND their thicknesses.
+    # Empty when no layer set is known; a U-value is never derived from
+    # these layers here (that stays with the cited construction library).
+    layers: List[dict] = field(default_factory=list)
 
 
 @dataclass
@@ -1165,8 +1172,9 @@ class BuildingModel:
     def _triage_item(self, item: ReviewItem) -> None:
         """Run the triage classifier on ``item`` and populate triage fields.
 
-        Silently skips if the triage classifier is unavailable (all fields keep
-        their safe defaults: ``needs_human=1.0``, ``urgency=1``).
+        Warns and leaves the item untouched if the triage classifier is
+        unavailable (all fields keep their safe defaults: ``needs_human=1.0``,
+        ``urgency=1``).
         This method never invents geometry — it only sets metadata on the flag.
         """
         try:
@@ -1188,7 +1196,13 @@ class BuildingModel:
         except Exception as e:
             import warnings
 
-            warnings.warn(f"Triage classifier unavailable for item {item.sheet_id}: {e}")
+            # ReviewItem has no ``sheet_id`` attribute (the sheet lives on
+            # ``item.provenance.sheet_id``), so the fallback must only touch
+            # attributes the item really has — otherwise the warning path
+            # itself raises AttributeError (#1436).
+            sheet = getattr(item.provenance, "sheet_id", "") if item.provenance else ""
+            where = f"{item.id} ({item.kind})" + (f" on sheet {sheet}" if sheet else "")
+            warnings.warn(f"Triage classifier unavailable for item {where}: {e}")
 
     # -- JSON --------------------------------------------------------------
     def to_dict(self) -> dict:

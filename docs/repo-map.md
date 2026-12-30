@@ -134,12 +134,14 @@ graph LR
     sim_smoke
     solar_aperture
     synth
+    synth_bimcraft_plan
     synth_gap_experiment
     synth_lighting
     synth_lighting_sheets
     synth_make_dataset
     synth_mech
     synth_multidiscipline
+    synth_plan_recipe
     synth_sheets
     synth_symbols
     takeoff_diff
@@ -433,6 +435,7 @@ graph LR
   space_merge --> building_model
   space_use_defaults --> building_model
   space_use_defaults --> space_use_defaults_data
+  synth_bimcraft_plan --> synth_plan_recipe
   synth_gap_experiment --> datasets_adapter
   synth_gap_experiment --> jesse
   synth_gap_experiment --> synth_symbols
